@@ -8,5 +8,31 @@
     "name": "Sayo Keybinds",
     "version": "v1.0.0",
     "developer": "Sayo",
-    "description": "Custom keyboard keybinds for Geometry Dash Android."
+    "description": "Custom keyboard bindings for Geometry Dash.",
+    "settings": {
+        "player-1-jump": {
+            "name": "Player 1 Jump",
+            "type": "keybind",
+            "category": "gameplay",
+            "default": ["Z"]
+        },
+        "player-2-jump": {
+            "name": "Player 2 Jump",
+            "type": "keybind",
+            "category": "gameplay",
+            "default": ["X"]
+        },
+        "place-checkpoint": {
+            "name": "Place Checkpoint",
+            "type": "keybind",
+            "category": "gameplay",
+            "default": ["C"]
+        },
+        "remove-checkpoint": {
+            "name": "Remove Checkpoint",
+            "type": "keybind",
+            "category": "gameplay",
+            "default": ["V"]
+        }
+    }
 }
