@@ -1,34 +1,32 @@
 #include <Geode/Geode.hpp>
-#include <Geode/loader/SettingV3.hpp>
+#include <Geode/binding/PlayLayer.hpp>
 
 using namespace geode::prelude;
 
-$on_game(Loaded) {
-    listenForKeybindSettingPresses("player-1-jump",
+$on_mod(Loaded) {
+    listenForKeybindSettingPresses(
+        "player-1-jump",
         [](Keybind const&, bool down, bool repeat, double) {
-            if (down && !repeat)
-                log::info("Player 1 key pressed!");
+            if (repeat) return;
+
+            if (auto layer = PlayLayer::get()) {
+                if (!layer->m_isPaused) {
+                    layer->handleButton(down, 1, true);
+                }
+            }
         }
     );
 
-    listenForKeybindSettingPresses("player-2-jump",
+    listenForKeybindSettingPresses(
+        "player-2-jump",
         [](Keybind const&, bool down, bool repeat, double) {
-            if (down && !repeat)
-                log::info("Player 2 key pressed!");
-        }
-    );
+            if (repeat) return;
 
-    listenForKeybindSettingPresses("place-checkpoint",
-        [](Keybind const&, bool down, bool repeat, double) {
-            if (down && !repeat)
-                log::info("Place checkpoint key pressed!");
-        }
-    );
-
-    listenForKeybindSettingPresses("remove-checkpoint",
-        [](Keybind const&, bool down, bool repeat, double) {
-            if (down && !repeat)
-                log::info("Remove checkpoint key pressed!");
+            if (auto layer = PlayLayer::get()) {
+                if (!layer->m_isPaused) {
+                    layer->handleButton(down, 1, false);
+                }
+            }
         }
     );
 
