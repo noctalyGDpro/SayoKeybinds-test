@@ -1,0 +1,12 @@
+
+{
+    "geode": "6.2.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "id": "sayo.keybinds",
+    "name": "Sayo Keybinds",
+    "version": "v1.0.0",
+    "developer": "Sayo",
+    "description": "Custom keyboard keybinds for Geometry Dash Android."
+}
