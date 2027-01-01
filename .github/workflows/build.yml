@@ -9,14 +9,16 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
     strategy:
       fail-fast: false
       matrix:
-        target:
-          - Android64
-          - Win64
+        include:
+          - target: Android64
+            os: ubuntu-latest
+          - target: Win64
+            os: windows-latest
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - name: Checkout
