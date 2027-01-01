@@ -11,6 +11,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - Android64
+          - Win64
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,12 +26,12 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          target: Android64
+          target: ${{ matrix.target }}
           sdk: given
 
       - name: Upload mod
         uses: actions/upload-artifact@v4
         with:
-          name: SayoKeybinds-Android64
+          name: SayoKeybinds-${{ matrix.target }}
           path: ${{ steps.build.outputs.build-output }}
           if-no-files-found: error
